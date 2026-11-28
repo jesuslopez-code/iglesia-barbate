@@ -108,6 +108,7 @@ export const routes: Routes = [
         descripcion:
           'El espacio de la Iglesia El Camino pensado para adolescentes y jóvenes de la ' +
           'comunidad.',
+        imagen: { ruta: '/photos-iglesia/jovenes-og.jpg', ancho: 1200, alto: 630 },
       },
     },
   },

@@ -1,0 +1,66 @@
+.jovenes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ec-space-lg);
+  max-width: none;
+}
+
+.jovenes__foto {
+  max-width: 46rem;
+  margin: 0;
+
+  picture {
+    display: block;
+    border-radius: var(--ec-radius-card);
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--ec-radius-card);
+  }
+
+  figcaption {
+    margin: var(--ec-space-2xs) 0 0;
+    padding: 0;
+    text-align: left;
+    font-family: var(--ec-font-ui);
+    font-size: var(--ec-text-sm);
+    color: var(--ec-ink-soft);
+  }
+}
+
+.jovenes__texto {
+  max-width: 46rem;
+
+  h2 {
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 992px) {
+  .jovenes {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    align-items: start;
+    column-gap: var(--ec-space-lg);
+  }
+
+  .jovenes__texto {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .jovenes__foto {
+    max-width: none;
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+@media (min-width: 1200px) {
+  .jovenes {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  }
+}

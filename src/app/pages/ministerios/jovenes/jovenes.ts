@@ -6,5 +6,6 @@ import { Franja } from '../../../components/franja/franja';
   selector: 'app-ministerio-jovenes',
   imports: [RouterLink, Franja],
   templateUrl: './jovenes.html',
+  styleUrl: './jovenes.scss',
 })
 export class MinisterioJovenes {}
