@@ -19,6 +19,20 @@ export const PREDICAS: readonly PiezaVideo[] = [
     spotifyUrl: 'https://open.spotify.com/episode/0tZY5SmDvea17ii4KenQYO',
   },
   {
+    id: 'fipaV5GHs3c',
+    titulo: 'El Dios de Toda Gracia',
+    youtubeId: 'fipaV5GHs3c',
+    fecha: '11 de octubre de 2026',
+    duracion: '32:47',
+    resumen:
+      'La misericordia te libra del castigo que mereces; la gracia te da un regalo que no mereces. La gracia de Dios no solo te salva: te sostiene cada día, también en la tormenta.',
+    aviso: null,
+    esEjemplo: false,
+    pasaje: '1 Pedro 5:10',
+    predicador: 'Francisco Manuel López',
+    spotifyUrl: 'https://open.spotify.com/episode/5uCqMFoovY9mcVkdgzUEx4',
+  },
+  {
     id: 'r-gC0bbtf4M',
     titulo: 'La Guía del Espíritu Santo: de la gracia al poder sobre el pecado',
     youtubeId: 'r-gC0bbtf4M',
@@ -30,8 +44,7 @@ export const PREDICAS: readonly PiezaVideo[] = [
     esEjemplo: false,
     pasaje: 'Jeremías 17:9',
     predicador: 'Francisco Manuel López',
-    // Todavía no está subida a Spotify: sin enlace no hay línea de Spotify en la ficha.
-    spotifyUrl: null,
+    spotifyUrl: 'https://open.spotify.com/episode/4iSuxeoJlYZuahwfVf3JqY',
   },
   {
     id: 'FOvhXSzbjn0',
@@ -46,8 +59,7 @@ export const PREDICAS: readonly PiezaVideo[] = [
     // La descripción del vídeo no cita un pasaje bíblico: no se deduce uno.
     pasaje: null,
     predicador: 'Francisco Manuel López',
-    // Todavía no está subida a Spotify: sin enlace no hay línea de Spotify en la ficha.
-    spotifyUrl: null,
+    spotifyUrl: 'https://open.spotify.com/episode/4naQjM4SowkeEGMStZBnRI',
   },
   {
     id: 'JGxcLFu9t0g',
@@ -61,8 +73,7 @@ export const PREDICAS: readonly PiezaVideo[] = [
     esEjemplo: false,
     pasaje: 'Zacarías 6:12-13',
     predicador: 'Francisco Manuel López',
-    // Todavía no está subida a Spotify: sin enlace no hay línea de Spotify en la ficha.
-    spotifyUrl: null,
+    spotifyUrl: 'https://open.spotify.com/episode/3KqoHfTA8bbgANdIWJLFTx',
   },
 ];
 
