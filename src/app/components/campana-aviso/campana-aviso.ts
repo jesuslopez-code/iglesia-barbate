@@ -31,11 +31,11 @@ import {
   host: { '[class.reservado]': 'reservado' },
 })
 export class CampanaAviso {
-  // Slot de la foto: 2fr de la fila de la portada. Con 1100 px de columna menos 2 × 32 de relleno y
-  // 20 de hueco, son ~680 px a partir de 1200 px de ventana; por debajo la tarjeta ocupa
+  // Slot de la foto: 2fr de la fila de la portada. Con 1280 px de columna menos 2 × 32 de relleno y
+  // 20 de hueco, son ~797 px a partir de 1280 px de ventana (66,7 % del ancho menos 56 px entre 1200 y 1279); por debajo la tarjeta ocupa
   // ~60 % de la ventana hasta 768 px y todo el ancho (menos el relleno) en móvil. Recalcular si
   // cambian --ec-content-max, el relleno de .content o las columnas de .fila-inicio en body.scss.
-  protected readonly sizes = '(min-width: 1200px) 680px, (min-width: 768px) 60vw, 100vw';
+  protected readonly sizes = '(min-width: 1280px) 797px, (min-width: 1200px) calc(66.7vw - 56px), (min-width: 768px) 60vw, 100vw';
 
   protected readonly reservado = campanaActiva(hoyIso()) !== undefined;
   protected readonly activa = signal<Campana | undefined>(undefined);

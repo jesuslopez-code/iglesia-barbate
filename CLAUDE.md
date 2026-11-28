@@ -46,7 +46,9 @@ La identidad está decidida y especificada. **No se improvisan colores ni tipogr
 - **Navegación en cabecera** (decisión de Jesús, 26 de octubre de 2026; sustituye a la barra
   lateral). Barra azul noche (`--ec-sidebar`) fija en todas las páginas, que se compacta al hacer
   scroll: logo a la izquierda, los cuatro grupos como desplegables, «Donar» discreto y «Tu primera
-  visita» como único botón en latón. El elemento activo lleva el filo de latón. En móvil: barra fija
+  visita» como único botón en latón. El elemento activo se destaca con el texto en latón
+  (`--ec-accent-fill`) y algo más grueso, sin filo ni línea (decisión de Jesús, 28 de noviembre de
+  2026). Las fotos tampoco llevan filo de latón encima. En móvil: barra fija
   con logo, botón «Visítanos» y ☰ que abre el panel a pantalla completa con los cuatro grupos.
 - **La cabecera cambia de mecanismo de contraste, no de papel.** En claro es un bloque oscuro sobre
   papel hueso; en oscuro es una superficie más clara que el fondo, separada por un filo de 1 px.

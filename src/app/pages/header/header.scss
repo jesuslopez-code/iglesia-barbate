@@ -41,9 +41,22 @@
   }
 }
 
+.texto-reserva {
+  display: inline-flex;
+  flex-direction: column;
+
+  // Reserva el ancho en negrita para que el activo (peso 700) no empuje a sus vecinos.
+  &::after {
+    content: attr(data-texto) / '';
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    font-weight: 700;
+  }
+}
+
 .panel a.is-active,
 .nav-item__menu a.is-active {
-  border-left-color: var(--ec-accent-fill);
   color: var(--ec-accent-fill);
   font-weight: 700;
 }
@@ -195,6 +208,11 @@
   font-size: var(--ec-text-lg);
   color: var(--ec-sidebar-ink);
   text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
 }
 
 .panel__pie {
@@ -290,21 +308,11 @@
     display: flex;
     height: 100%;
 
-    &::after {
-      content: '';
-      position: absolute;
-      inset-inline: var(--ec-space-sm);
-      bottom: 0;
-      height: 2px;
-      background: var(--ec-accent-fill);
-      transform: scaleX(0);
-      transition: transform 0.2s ease;
-    }
+  }
 
-    &--activo::after,
-    &--abierto::after {
-      transform: scaleX(1);
-    }
+  .nav-item--activo .nav-item__boton {
+    color: var(--ec-accent-fill);
+    font-weight: 700;
   }
 
   .nav-item__boton {
@@ -322,7 +330,8 @@
     cursor: pointer;
 
     &:hover {
-      color: var(--ec-accent-fill);
+      text-decoration: underline;
+      text-underline-offset: 0.3em;
     }
   }
 
@@ -373,16 +382,21 @@
     font-size: var(--ec-text-sm);
     text-decoration: none;
 
-    &:hover,
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.3em;
+    }
+
     &.is-active {
       color: var(--ec-accent-fill);
-    }  }
+      font-weight: 700;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .site-header,
   .brand__logo,
-  .nav-item::after,
   .nav-item__flecha {
     transition: none;
   }

@@ -30,7 +30,7 @@
               (click)="alternarGrupo(i)"
               (keydown.arrowdown)="abrirGrupoConTeclado($event, i)"
             >
-              {{ grupo.title }}
+              <span class="texto-reserva" [attr.data-texto]="grupo.title">{{ grupo.title }}</span>
               <svg class="nav-item__flecha" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true">
                 <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" />
               </svg>
@@ -68,8 +68,9 @@
           routerLinkActive="is-active"
           [ariaCurrentWhenActive]="'page'"
           class="donar-link"
-          >{{ donarLink.label }}</a
         >
+          <span class="texto-reserva" [attr.data-texto]="donarLink.label">{{ donarLink.label }}</span>
+        </a>
       }
       <app-theme-switch class="acciones__tema"></app-theme-switch>
       @if (visitaLink) {

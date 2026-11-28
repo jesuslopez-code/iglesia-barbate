@@ -56,9 +56,9 @@
      hueco que reserva el contenido y el scroll-padding de las anclas: deben cambiar juntos. */
   --ec-header-h: 4rem;
   --ec-header-h-compact: 3.5rem;
-  /* Anchura máxima del contenido centrado. La comparten la columna principal y el pie: con un
-     número suelto en cada sitio, el pie se desalinearía en cuanto uno de los dos cambiara. */
-  --ec-content-max: 1100px;
+  /* Anchura máxima del contenido centrado. La comparten la columna principal, la franja de título y la
+     portada: con un número suelto en cada sitio se desalinearían en cuanto uno cambiara. */
+  --ec-content-max: 1280px;
   /* Derivado de --ec-accent con color-mix (no un literal) para que el anillo de foco no se
      desincronice si el acento vuelve a cambiar; se propaga solo a los dos modos porque
      --ec-accent se redefine en sus bloques y este token no se repite ahí. 75% de mezcla: el
