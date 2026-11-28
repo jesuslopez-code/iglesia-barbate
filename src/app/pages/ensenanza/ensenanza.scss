@@ -1,23 +1,16 @@
 /* Voz propia de la sección de enseñanza, sin tipografías nuevas: columna única de ~65
    caracteres, cuerpo mayor que el resto del sitio, interlineado suelto y reglas finas en vez de
    tarjetas — CLAUDE.md. */
-// La voz de lectura (columna de ~65 caracteres) se aplica a los bloques de prosa, no al
-// archivo entero: la rejilla de fichas necesita más ancho para "crecer sola" — ver
-// .ensenanza__archivo más abajo.
-.ensenanza__lectura {
-  max-width: 38rem;
-  margin-inline: auto;
-}
-
 .ensenanza__cita {
-  margin: 0 0 var(--ec-space-xl);
+  max-width: 38rem;
+  margin: var(--ec-space-xl) auto 0;
   padding-left: var(--ec-space-md);
   border-left: 2px solid var(--ec-word);
 
   p {
     margin: 0 0 var(--ec-space-2xs);
     font-family: var(--ec-font-display);
-    font-size: var(--ec-text-xl);
+    font-size: var(--ec-text-lg);
     line-height: 1.4;
     font-style: italic;
     color: var(--ec-ink);
@@ -31,44 +24,307 @@
   }
 }
 
-.ensenanza__lectura h2 {
-  margin: 0 0 var(--ec-space-sm);
-  font-family: var(--ec-font-display);
-  font-size: var(--ec-text-2xl);
-  color: var(--ec-ink);
+// Columna algo más ancha que la de la cita para que el vídeo destacado respire.
+.ensenanza__archivo {
+  max-width: 46rem;
+  margin-inline: auto;
+  // Sin franja, la destacada abre la página: aire bajo la cabecera fija.
+  padding-top: var(--ec-space-lg);
 }
 
-// Aviso honesto mientras el archivo no tiene prédicas reales: mismo tratamiento que
-// .page-placeholder (--ec-accent, nunca --ec-word, que es solo para pasajes bíblicos).
-.ensenanza__aviso {
-  margin: 0;
-  padding: var(--ec-space-sm) var(--ec-space-md);
-  border-left: 2px solid var(--ec-accent-fill);
-  background: var(--ec-surface);
+.ensenanza__h1 {
+  margin: 0 0 var(--ec-space-sm);
+}
+
+.etiqueta {
+  margin: 0 0 var(--ec-space-sm);
   font-family: var(--ec-font-ui);
-  font-size: var(--ec-text-sm);
+  font-size: var(--ec-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--ec-accent);
 }
 
-// El archivo se ensancha respecto a la columna de lectura para que la rejilla de fichas
-// tenga sitio donde crecer sola (auto-fill), en vez de quedar apretada a 38rem.
-.ensenanza__archivo {
-  max-width: 64rem;
-  margin-inline: auto;
+.pasaje {
+  color: var(--ec-word);
 }
 
-.ensenanza__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
-  gap: var(--ec-space-lg);
-  margin-top: var(--ec-space-lg);
+.destacada {
+  padding-top: var(--ec-space-md);
 }
 
-// Con una sola prédica, auto-fill la estira a los 64rem del archivo y queda una ficha
-// gigante y descolgada. Se le pone el mismo ancho de columna que tendría en la rejilla y se
-// centra, para que una única pieza se vea como una portada digna, no como un hueco a medio
-// llenar.
-.ensenanza__grid--unica {
-  grid-template-columns: minmax(16rem, 24rem);
+.destacada__video {
+  aspect-ratio: 16 / 9;
+  border-radius: var(--ec-radius-md);
+  overflow: hidden;
+  background: var(--ec-sidebar);
+  // `html` ya reserva la cabecera con scroll-padding-top (--ec-header-h + espacio): aquí solo
+  // el aire propio del vídeo, para no sumar la cabecera dos veces.
+  scroll-margin-top: var(--ec-space-2xs);
+}
+
+.destacada__play {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  background: none;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: inset var(--ec-focus-ring);
+  }
+}
+
+.destacada__play-icono {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
   justify-content: center;
+  font-size: var(--ec-text-2xl);
+  color: var(--ec-sidebar);
+
+  &::before {
+    content: '';
+    position: absolute;
+    width: 2.5em;
+    height: 2.5em;
+    border-radius: 50%;
+    background: var(--ec-accent-fill);
+    transition: transform 0.2s ease;
+  }
+
+  fa-icon {
+    position: relative;
+    // Óptico: el triángulo de «play» no está centrado en su caja.
+    margin-left: 0.15em;
+  }
+}
+
+.destacada__play:hover .destacada__play-icono::before,
+.destacada__play:focus-visible .destacada__play-icono::before {
+  transform: scale(1.08);
+}
+
+.destacada__reproductor {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.destacada__titulo {
+  margin: var(--ec-space-md) 0 var(--ec-space-2xs);
+  font-family: var(--ec-font-display);
+  font-size: var(--ec-text-2xl);
+  line-height: 1.15;
+  color: var(--ec-ink);
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.destacada__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ec-space-2xs) var(--ec-space-sm);
+  margin: 0;
+  font-family: var(--ec-font-ui);
+  font-size: var(--ec-text-sm);
+  color: var(--ec-ink-soft);
+
+  .pasaje {
+    font-weight: 500;
+  }
+}
+
+.destacada__resumen {
+  margin: var(--ec-space-sm) 0 var(--ec-space-md);
+  font-family: var(--ec-font-body);
+  font-size: var(--ec-text-lg);
+  line-height: 1.65;
+  color: var(--ec-ink);
+}
+
+.destacada__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ec-space-sm);
+  font-family: var(--ec-font-ui);
+}
+
+.enlace-pildora {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ec-space-xs);
+  padding: var(--ec-space-xs) var(--ec-space-md);
+  border: 1px solid var(--ec-rule);
+  border-radius: 999px;
+  font-size: var(--ec-text-sm);
+  font-weight: 500;
+  color: var(--ec-accent);
+  text-decoration: none;
+
+  &:hover {
+    border-color: var(--ec-accent-fill);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--ec-focus-ring);
+  }
+}
+
+.destacada__volver {
+  padding: var(--ec-space-xs);
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: var(--ec-text-sm);
+  color: var(--ec-ink-soft);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--ec-accent);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--ec-focus-ring);
+  }
+}
+
+.otras {
+  margin-top: var(--ec-space-xl);
+}
+
+.otras__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ec-rule);
+
+  li {
+    border-bottom: 1px solid var(--ec-rule);
+  }
+
+  li[hidden] {
+    display: none;
+  }
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr auto;
+  gap: var(--ec-space-2xs) var(--ec-space-md);
+  align-items: baseline;
+  width: 100%;
+  padding: var(--ec-space-sm) var(--ec-space-2xs);
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover .fila__titulo {
+    color: var(--ec-accent);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--ec-focus-ring);
+    border-radius: var(--ec-radius-sm);
+  }
+}
+
+.fila__fecha,
+.fila__duracion {
+  font-family: var(--ec-font-ui);
+  font-size: var(--ec-text-xs);
+  color: var(--ec-ink-soft);
+}
+
+.fila__duracion {
+  white-space: nowrap;
+
+  &::after {
+    content: ' ▸';
+    color: var(--ec-accent);
+  }
+}
+
+.fila__titulo {
+  font-family: var(--ec-font-display);
+  font-size: var(--ec-text-xl);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ec-ink);
+  transition: color 0.15s;
+
+  small {
+    display: block;
+    margin-top: var(--ec-space-2xs);
+    font-family: var(--ec-font-ui);
+    font-size: var(--ec-text-xs);
+    font-weight: 500;
+  }
+}
+
+.otras__ver-mas {
+  display: block;
+  margin: var(--ec-space-lg) auto 0;
+  padding: var(--ec-space-sm) var(--ec-space-lg);
+  border: 1px solid var(--ec-accent-fill);
+  border-radius: 999px;
+  background: none;
+  font-family: var(--ec-font-ui);
+  font-size: var(--ec-text-sm);
+  font-weight: 700;
+  color: var(--ec-accent);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--ec-focus-ring);
+  }
+}
+
+.otras__contador {
+  margin: var(--ec-space-xs) 0 0;
+  text-align: center;
+  font-family: var(--ec-font-ui);
+  font-size: var(--ec-text-xs);
+  color: var(--ec-ink-soft);
+}
+
+@media (max-width: 560px) {
+  .fila {
+    grid-template-columns: 1fr auto;
+  }
+
+  .fila__fecha {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .destacada__play-icono::before,
+  .fila__titulo {
+    transition: none;
+  }
 }

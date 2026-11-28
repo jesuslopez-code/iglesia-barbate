@@ -1,29 +1,111 @@
 <article class="ensenanza">
-  <app-franja titulo="Enseñanza">
-    <p>El archivo de prédicas de la iglesia, con su fecha y su pasaje, pensado para leerse con calma.</p>
-  </app-franja>
+  <section class="ensenanza__archivo" aria-labelledby="titulo-destacada">
+    <h1 class="etiqueta ensenanza__h1">
+      Enseñanza · {{ esUltima() ? 'Última prédica' : 'Prédica del ' + fechaCorta(destacada().fecha) }}
+    </h1>
 
-  <div class="ensenanza__lectura">
+    <section #bloqueDestacado class="destacada">
+      <div #videoDestacado class="destacada__video">
+        @if (reproduciendo()) {
+          <iframe
+            class="destacada__reproductor"
+            [src]="reproductorUrl()"
+            [title]="'Reproductor de vídeo: ' + destacada().titulo"
+            allow="autoplay; encrypted-media"
+            allowfullscreen
+          ></iframe>
+        } @else {
+          <button
+            type="button"
+            class="destacada__play"
+            (click)="reproducir()"
+            [attr.aria-label]="'Reproducir vídeo: ' + destacada().titulo"
+          >
+            <img
+              [src]="caratulaUrl()"
+              [alt]="'Carátula de la prédica: ' + destacada().titulo"
+              width="480"
+              height="360"
+            />
+            <span class="destacada__play-icono" aria-hidden="true">
+              <fa-icon [icon]="iconoPlay"></fa-icon>
+            </span>
+          </button>
+        }
+      </div>
+
+      <h2 #tituloDestacada id="titulo-destacada" tabindex="-1" class="destacada__titulo">{{ destacada().titulo }}</h2>
+
+      <p class="destacada__meta">
+        @if (destacada().fecha) {
+          <span>{{ destacada().fecha }}</span>
+        }
+        @if (destacada().pasaje) {
+          <span class="pasaje">{{ destacada().pasaje }}</span>
+        }
+        @if (destacada().predicador) {
+          <span>{{ destacada().predicador }}</span>
+        }
+        @if (destacada().duracion) {
+          <span>{{ destacada().duracion }}</span>
+        }
+      </p>
+
+      @if (destacada().resumen) {
+        <p class="destacada__resumen">{{ destacada().resumen }}</p>
+      }
+
+      <div class="destacada__acciones">
+        <a class="enlace-pildora" [href]="youtubeUrl()" target="_blank" rel="noopener">
+          <fa-icon [icon]="iconoYoutube" aria-hidden="true"></fa-icon>
+          Ver en YouTube
+        </a>
+        @if (destacada().spotifyUrl; as spotify) {
+          <a class="enlace-pildora" [href]="spotify" target="_blank" rel="noopener">
+            <fa-icon [icon]="iconoSpotify" aria-hidden="true"></fa-icon>
+            Escuchar en Spotify
+          </a>
+        }
+        @if (!esUltima()) {
+          <button type="button" class="destacada__volver" (click)="elegir(ultima.id)">
+            ↺ Volver a la última
+          </button>
+        }
+      </div>
+    </section>
+
+    @if (otras().length) {
+      <section class="otras" aria-labelledby="otras-predicas">
+        <h2 class="etiqueta" id="otras-predicas">Otras prédicas</h2>
+        <ul class="otras__lista">
+          @for (predica of otras(); track predica.id; let i = $index) {
+            <li [hidden]="i >= visibles()">
+              <button type="button" class="fila" (click)="elegir(predica.id)">
+                <span class="fila__fecha">{{ fechaCorta(predica.fecha) }}</span>
+                <span class="fila__titulo">
+                  {{ predica.titulo }}
+                  @if (predica.pasaje) {
+                    <small class="pasaje">{{ predica.pasaje }}</small>
+                  }
+                </span>
+                @if (predica.duracion) {
+                  <span class="fila__duracion">{{ predica.duracion }}</span>
+                }
+              </button>
+            </li>
+          }
+        </ul>
+
+        @if (mostradas() < otras().length) {
+          <button type="button" class="otras__ver-mas" (click)="verMas()">Ver más prédicas</button>
+        }
+        <p class="otras__contador" aria-live="polite">Mostrando {{ mostradas() }} de {{ otras().length }}</p>
+      </section>
+    }
 
     <blockquote class="ensenanza__cita">
       <p>«Te haré entender, y te enseñaré el camino en que debes andar; sobre ti fijaré mis ojos.»</p>
       <cite>Salmos 32:8</cite>
     </blockquote>
-  </div>
-
-  <section class="ensenanza__archivo" aria-labelledby="archivo-de-predicas">
-    <div class="ensenanza__lectura">
-      <h2 id="archivo-de-predicas">Archivo de prédicas</h2>
-      <p class="ensenanza__aviso">
-        Empezamos a publicar aquí las prédicas de la iglesia: iremos añadiendo más según se
-        vayan grabando.
-      </p>
-    </div>
-
-    <div class="ensenanza__grid" [class.ensenanza__grid--unica]="predicas.length === 1">
-      @for (predica of predicas; track predica.id) {
-        <app-video-card [pieza]="predica" [mostrarSpotify]="true"></app-video-card>
-      }
-    </div>
   </section>
 </article>
