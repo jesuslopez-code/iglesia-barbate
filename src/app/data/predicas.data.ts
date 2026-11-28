@@ -5,6 +5,20 @@ import { PiezaVideo } from './pieza-video';
  */
 export const PREDICAS: readonly PiezaVideo[] = [
   {
+    id: 'mSmpdLH1Nzg',
+    titulo: '¿Qué clase de tierra eres?',
+    youtubeId: 'mSmpdLH1Nzg',
+    fecha: '1 de noviembre de 2026',
+    duracion: '53:41',
+    resumen:
+      'La semilla es la misma para todos; lo que cambia es la tierra donde cae. Junto al camino, en pedregales, entre espinos o en buena tierra: la parábola del sembrador es un espejo para examinar tu propio corazón.',
+    aviso: null,
+    esEjemplo: false,
+    pasaje: 'Lucas 8:4-15; Mateo 13',
+    predicador: 'Francisco Manuel López',
+    spotifyUrl: 'https://open.spotify.com/episode/0tZY5SmDvea17ii4KenQYO',
+  },
+  {
     id: 'r-gC0bbtf4M',
     titulo: 'La Guía del Espíritu Santo: de la gracia al poder sobre el pecado',
     youtubeId: 'r-gC0bbtf4M',
