@@ -5,6 +5,20 @@ import { PiezaVideo } from './pieza-video';
  */
 export const PREDICAS: readonly PiezaVideo[] = [
   {
+    id: 'QlsyosIQS0U',
+    titulo: 'Lo que gobierna tu corazón',
+    youtubeId: 'QlsyosIQS0U',
+    fecha: '15 de noviembre de 2026',
+    duracion: '39:34',
+    resumen:
+      'Las circunstancias que vives no determinan quién eres: revelan lo que gobierna tu corazón. Dios llevó a Israel cuarenta años por el desierto «para saber lo que había en tu corazón». Ante el mismo gigante, Saúl tembló y David confió; en el desierto, Jesús rechazó el atajo, y en Getsemaní dijo: «No sea como yo quiero, sino como tú».',
+    aviso: null,
+    esEjemplo: false,
+    pasaje: 'Deuteronomio 8:2',
+    predicador: 'Francisco Manuel López',
+    spotifyUrl: 'https://open.spotify.com/episode/1wyUOPKGefoLFMOqaKtpQ1',
+  },
+  {
     id: 'mSmpdLH1Nzg',
     titulo: '¿Qué clase de tierra eres?',
     youtubeId: 'mSmpdLH1Nzg',
